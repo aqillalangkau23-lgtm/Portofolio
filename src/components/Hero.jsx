@@ -313,7 +313,7 @@ export default function Hero() {
         </p>
 
         {/* Tombol Action */}
-        <div style={{ display: 'flex', gap: '12px', marginBottom: '30px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '12px', marginBottom: '30px', flexWrap: 'wrap', alignItems: 'center' }}>
           <a
             href="#tentang-saya"
             onClick={(e) => scrollToSection(e, 'tentang-saya')}
@@ -333,6 +333,31 @@ export default function Hero() {
           >
             Lihat Portofolio ↓
           </a>
+
+          {/* 📄 TOMBOL UNDUH CV (PDF) */}
+          <a 
+  href="/CV-Aqilla-Sofia.pdf" 
+  download="CV-Aqilla-Sofia.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    textDecoration: 'none',
+    background: 'rgba(236, 72, 153, 0.12)',
+    color: '#ffffff',
+    border: '1px solid rgba(236, 72, 153, 0.5)',
+    padding: '8px 16px',
+    borderRadius: '12px',
+    fontWeight: '700',
+    fontSize: '0.85rem',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '6px',
+    boxShadow: '0 0 15px rgba(236, 72, 153, 0.15)',
+    transition: 'all 0.3s ease'
+  }}
+>
+  📄 Unduh CV
+</a>
 
           <a
             href="https://wa.me/6285813462446"

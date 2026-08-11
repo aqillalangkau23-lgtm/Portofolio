@@ -104,11 +104,11 @@ export default function Contact() {
           borderRadius: '20px',
           border: '1px solid rgba(59, 130, 246, 0.3)'
         }}>
-          📬 MARI BEKERJA SAMA
+          ✨ LET'S WORK TOGETHER
         </span>
 
         <h2 style={{ fontSize: '2.4rem', color: '#ffffff', marginTop: '16px', marginBottom: '12px', fontWeight: '900', letterSpacing: '-0.5px' }}>
-          Hubungi & Konek Dengan Saya
+          Mari Berkolaborasi & Terhubung!
         </h2>
 
         <p style={{ color: '#94a3b8', fontSize: '0.96rem', maxWidth: '560px', margin: '0 auto 32px auto', lineHeight: '1.6' }}>
@@ -198,7 +198,7 @@ export default function Contact() {
 
         {/* FOOTER COPYRIGHT */}
         <div style={{ marginTop: '36px', paddingTop: '20px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', color: '#64748b', fontSize: '0.78rem' }}>
-          © 2026 Aqilla Sofia Yaqutah Langkau • Built with React & Vite
+          © Aqilla Sofia Yaqutah Langkau • Portofolio Pribadi & Showcase Karya 
         </div>
 
       </div>
