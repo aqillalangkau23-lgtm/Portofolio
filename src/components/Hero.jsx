@@ -472,48 +472,114 @@ export default function Hero() {
           ↓ GRAB & SWING ↓
         </div>
 
-        {/* ✅ DYNAMIC FLEXING SVG LANYARD STRAP RIBBON — uses .hero-lanyard-svg */}
-        <svg className="hero-lanyard-svg">
+        {/* ✅ SAFETY BREAKAWAY BUCKLE (Gesper plastik atas) */}
+        <div style={{
+          position: 'absolute',
+          top: '-20px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '28px',
+          height: '16px',
+          backgroundColor: '#0f172a',
+          borderRadius: '4px',
+          border: '1px solid #334155',
+          boxShadow: '0 4px 6px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.1)',
+          zIndex: 5,
+        }}>
+          <div style={{ width: '10px', height: '2px', background: '#334155', margin: '4px auto 2px' }} />
+          <div style={{ width: '10px', height: '2px', background: '#334155', margin: '0 auto' }} />
+        </div>
+
+        {/* ✅ DYNAMIC FLEXING SVG LANYARD STRAP RIBBON */}
+        <svg className="hero-lanyard-svg" style={{ zIndex: 1 }}>
           <defs>
             <linearGradient id="strapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#1d4ed8" />
-              <stop offset="100%" stopColor="var(--accent-primary, #3b82f6)" />
+              <stop offset="0%" stopColor="#1e3a8a" />
+              <stop offset="100%" stopColor="#3b82f6" />
             </linearGradient>
+            
+            {/* Filter Tekstur Kain Realistis */}
+            <filter id="fabricTexture" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" result="noise" />
+              <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.25 0" in="noise" result="coloredNoise" />
+              <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="composite" />
+              <feBlend mode="multiply" in="composite" in2="SourceGraphic" />
+            </filter>
           </defs>
-          {/* Left Ribbon Strand — uses relative % of SVG width (~136/300 ≈ 45%) */}
+          
+          {/* Left Ribbon Strand Edge */}
           <path
-            d={`M 136 0 Q ${136 + dragOffset.x * 0.5} ${70 + dragOffset.y * 0.5}, ${142 + dragOffset.x} ${135 + dragOffset.y}`}
+            d={`M 136 0 Q ${136 + dragOffset.x * 0.5} ${70 + dragOffset.y * 0.5}, ${145 + dragOffset.x} ${125 + dragOffset.y}`}
             fill="none"
-            stroke="url(#strapGrad)"
-            strokeWidth="14"
+            stroke="#0f172a"
+            strokeWidth="18"
             strokeLinecap="round"
           />
-          {/* Right Ribbon Strand */}
+          {/* Left Ribbon Surface with Texture */}
           <path
-            d={`M 164 0 Q ${164 + dragOffset.x * 0.5} ${70 + dragOffset.y * 0.5}, ${158 + dragOffset.x} ${135 + dragOffset.y}`}
+            d={`M 136 0 Q ${136 + dragOffset.x * 0.5} ${70 + dragOffset.y * 0.5}, ${145 + dragOffset.x} ${125 + dragOffset.y}`}
             fill="none"
             stroke="url(#strapGrad)"
-            strokeWidth="14"
+            strokeWidth="16"
             strokeLinecap="round"
+            filter="url(#fabricTexture)"
+          />
+
+          {/* Right Ribbon Strand Edge */}
+          <path
+            d={`M 164 0 Q ${164 + dragOffset.x * 0.5} ${70 + dragOffset.y * 0.5}, ${155 + dragOffset.x} ${125 + dragOffset.y}`}
+            fill="none"
+            stroke="#0f172a"
+            strokeWidth="18"
+            strokeLinecap="round"
+          />
+          {/* Right Ribbon Surface with Texture */}
+          <path
+            d={`M 164 0 Q ${164 + dragOffset.x * 0.5} ${70 + dragOffset.y * 0.5}, ${155 + dragOffset.x} ${125 + dragOffset.y}`}
+            fill="none"
+            stroke="url(#strapGrad)"
+            strokeWidth="16"
+            strokeLinecap="round"
+            filter="url(#fabricTexture)"
           />
         </svg>
 
-        {/* KAIT METAL PENDULUM CLIP */}
+        {/* KAIT METAL PENDULUM CLIP (Realistic SVG Carabiner / Lobster Claw) */}
         <div style={{
           position: 'absolute',
-          top: '125px',
-          width: '34px',
-          height: '24px',
-          border: '3px solid #cbd5e1',
-          borderRadius: '6px',
-          backgroundColor: '#475569',
+          top: '115px',
+          left: 'calc(50% - 12px)',
+          width: '24px',
+          height: '40px',
           zIndex: 4,
           transform: `translate(${dragOffset.x}px, ${dragOffset.y}px) rotate(${pendulumAngle}deg)`,
-          boxShadow: '0 4px 10px rgba(0,0,0,0.5)',
-          transition: isDragging ? 'none' : 'transform 0.05s ease-out'
-        }} />
+          transition: isDragging ? 'none' : 'transform 0.05s ease-out',
+          transformOrigin: 'top center',
+          pointerEvents: 'none'
+        }}>
+          <svg width="24" height="40" viewBox="0 0 24 40">
+            <defs>
+              <linearGradient id="metalSilver" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#f8fafc" />
+                <stop offset="30%" stopColor="#cbd5e1" />
+                <stop offset="70%" stopColor="#64748b" />
+                <stop offset="100%" stopColor="#334155" />
+              </linearGradient>
+            </defs>
+            {/* D-Ring Loop attaching to Lanyard */}
+            <path d="M 6 4 L 18 4 C 20 4 21 8 18 10 L 6 10 C 3 8 4 4 6 4 Z" fill="none" stroke="#94a3b8" strokeWidth="2.5" />
+            {/* Swivel Joint Pivot */}
+            <rect x="9" y="10" width="6" height="5" rx="1" fill="#475569" stroke="#1e293b" strokeWidth="1" />
+            {/* Lobster Clasp Body */}
+            <path d="M 8 15 L 16 15 C 19 15 22 20 20 28 C 18 35 14 38 12 39 C 10 38 6 35 4 28 C 2 20 5 15 8 15 Z" fill="url(#metalSilver)" stroke="#0f172a" strokeWidth="1.5" />
+            {/* Clasp opening line */}
+            <line x1="12" y1="15" x2="12" y2="28" stroke="#0f172a" strokeWidth="1" opacity="0.5" />
+            {/* Hook touching the card */}
+            <circle cx="12" cy="37" r="2" fill="#0f172a" />
+          </svg>
+        </div>
 
-        {/* ✅ WADAH ID CARD — uses .hero-id-card-wrapper for responsive width/height */}
+        {/* ✅ WADAH ID CARD CASE TRANSPARAN (Acrylic/Glassmorphism) */}
         <div
           className="hero-id-card-wrapper"
           onMouseDown={handleMouseDown}
@@ -527,114 +593,209 @@ export default function Hero() {
             }
           }}
           style={{
-            backgroundColor: '#181926',
-            borderRadius: '22px',
-            border: '2px solid rgba(255, 255, 255, 0.15)',
-            boxShadow: isDragging
-              ? '0 30px 60px var(--accent-glow, rgba(59, 130, 246, 0.5))'
-              : '0 25px 50px rgba(0, 0, 0, 0.7), 0 0 30px var(--accent-glow, rgba(59, 130, 246, 0.25))',
-            padding: '14px',
             cursor: isDragging ? 'grabbing' : 'grab',
             transform: `translate(${dragOffset.x}px, ${dragOffset.y}px) rotate(${pendulumAngle}deg) perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry + (isFlipped ? 180 : 0)}deg)`,
-            transition: isDragging ? 'none' : 'transform 0.1s ease-out, box-shadow 0.3s ease',
+            transition: isDragging ? 'none' : 'transform 0.1s ease-out',
             transformStyle: 'preserve-3d',
-            overflow: 'hidden',
             zIndex: 3,
             touchAction: 'none',
+            position: 'relative',
           }}
         >
-          {/* HOLOGRAPHIC FOIL GLARE OVERLAY */}
+          {/* =====================================
+              FRONT FACE (Glass Casing + PVC Card) 
+              ===================================== */}
           <div style={{
             position: 'absolute',
             inset: 0,
-            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.3) 0%, rgba(96,165,250,0.12) 35%, transparent 70%)`,
-            opacity: glare.opacity,
-            pointerEvents: 'none',
-            zIndex: 10,
-            transition: 'opacity 0.3s'
-          }} />
-
-          <div style={{ position: 'absolute', inset: '8px', border: '1px dashed rgba(255, 255, 255, 0.15)', borderRadius: '16px', pointerEvents: 'none' }} />
-          <div style={{ width: '40px', height: '9px', backgroundColor: '#0d0e15', borderRadius: '10px', margin: '0 auto 10px auto' }} />
-
-          {/* SISI DEPAN CARD */}
-          <div style={{
             backfaceVisibility: 'hidden',
-            width: '100%',
-            height: 'calc(100% - 25px)',
-            backgroundColor: '#1e1e2f',
-            borderRadius: '14px',
-            border: '1px solid rgba(59, 130, 246, 0.4)',
-            padding: '14px 12px',
-            display: isFlipped ? 'none' : 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            boxSizing: 'border-box'
+            backgroundColor: 'rgba(255, 255, 255, 0.04)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+            borderRadius: '16px',
+            border: '1px solid rgba(255, 255, 255, 0.25)',
+            borderTop: '1px solid rgba(255, 255, 255, 0.5)',
+            borderLeft: '1px solid rgba(255, 255, 255, 0.4)',
+            boxShadow: isDragging
+              ? '0 30px 60px rgba(0,0,0,0.6), 0 0 40px var(--accent-glow, rgba(59, 130, 246, 0.3))'
+              : '0 25px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255,255,255,0.05)',
+            transition: 'box-shadow 0.3s ease',
+            padding: '10px',
+            paddingTop: '28px',
           }}>
-            <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', padding: '0 4px' }}>
-              <span style={{ fontSize: '0.6rem', fontWeight: '800', color: 'var(--accent-secondary, #60a5fa)', letterSpacing: '0.4px' }}>UNIVERSITAS ESA UNGGUL</span>
-              <span style={{ fontSize: '0.6rem', fontWeight: '700', color: '#64748b' }}>2026</span>
+            {/* HOLOGRAPHIC FOIL GLARE OVERLAY */}
+            <div style={{
+              position: 'absolute',
+              inset: 0,
+              background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.4) 0%, rgba(96,165,250,0.15) 30%, transparent 65%)`,
+              opacity: glare.opacity,
+              pointerEvents: 'none',
+              zIndex: 10,
+              transition: 'opacity 0.3s',
+              borderRadius: '15px'
+            }} />
+
+            {/* LUBANG LANYARD (Slot Punch Hole) */}
+            <div style={{
+              position: 'absolute',
+              top: '10px',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: '45px',
+              height: '8px',
+              backgroundColor: 'rgba(0, 0, 0, 0.6)',
+              borderRadius: '10px',
+              boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.8), 0 1px 1px rgba(255,255,255,0.2)',
+              zIndex: 11
+            }} />
+
+            {/* SISI DEPAN CARD (PVC Style) */}
+            <div style={{
+              position: 'absolute',
+              top: '34px',
+              bottom: '10px',
+              left: '10px',
+              right: '10px',
+              background: 'linear-gradient(180deg, #1e1e2f 0%, #151623 100%)',
+              borderRadius: '10px',
+              padding: '16px 12px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              boxSizing: 'border-box',
+              boxShadow: '0 4px 10px rgba(0,0,0,0.5)',
+              overflow: 'hidden'
+            }}>
+              {/* Hierarki Teks Header */}
+              <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', padding: '0 2px' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: '800', color: 'var(--accent-secondary, #60a5fa)', letterSpacing: '0.5px' }}>UNIVERSITAS ESA UNGGUL</span>
+                <span style={{ fontSize: '0.7rem', fontWeight: '700', color: '#94a3b8' }}>2026</span>
+              </div>
+
+              {/* Foto Profil Realistis */}
+              <div style={{ 
+                width: '135px', 
+                height: '155px', 
+                borderRadius: '20px', 
+                overflow: 'hidden', 
+                border: '2px solid rgba(59, 130, 246, 0.8)', 
+                boxShadow: '0 0 12px rgba(59, 130, 246, 0.6), inset 0 0 10px rgba(0,0,0,0.5)',
+                marginBottom: '14px', 
+                backgroundColor: '#13141f' 
+              }}>
+                <img
+                  src="/foto-aqila.jpg"
+                  alt="Aqilla Sofia"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  onError={(e) => { e.target.src = 'https://via.placeholder.com/135x155/1e1e2f/ffffff?text=Foto+Aqilla'; }}
+                />
+              </div>
+
+              <h4 style={{ color: '#fff', fontSize: '1.1rem', margin: '0 0 4px 0', fontWeight: '800', letterSpacing: '0.5px' }}>Aqilla Sofia Y. L.</h4>
+
+              <p
+                onClick={copyIdNumber}
+                title="Klik untuk salin ID"
+                style={{ color: 'var(--accent-secondary, #60a5fa)', fontSize: '0.8rem', fontWeight: '700', margin: '0 0 10px 0', cursor: 'pointer' }}
+              >
+                {copiedToast ? '✓ ID Copied!' : 'ID: 2026-INFORMATIKA'}
+              </p>
+
+              <div style={{ background: 'rgba(59, 130, 246, 0.15)', padding: '6px 14px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: '700', color: '#e2e8f0', border: '1px solid rgba(59, 130, 246, 0.4)' }}>
+                UI/UX & FRONTEND DEV
+              </div>
+
+              {/* Elemen Keamanan (Barcoding / Magnetic Stripe) */}
+              <div style={{ 
+                position: 'absolute', 
+                bottom: '12px', 
+                left: '5%',
+                width: '90%', 
+                height: '18px', 
+                background: 'repeating-linear-gradient(90deg, #fff, #fff 3px, transparent 3px, transparent 6px, #fff 6px, #fff 7px, transparent 7px, transparent 9px)', 
+                opacity: 0.85,
+                boxShadow: '0 0 8px rgba(255,255,255,0.4)',
+                borderRadius: '2px'
+              }} />
             </div>
-
-            <div style={{ width: '130px', height: '148px', borderRadius: '12px', overflow: 'hidden', border: '2px solid var(--accent-primary, #3b82f6)', marginBottom: '10px', backgroundColor: '#13141f' }}>
-              <img
-                src="/foto-aqila.jpg"
-                alt="Aqilla Sofia"
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                onError={(e) => { e.target.src = 'https://via.placeholder.com/130x148/1e1e2f/ffffff?text=Foto+Aqilla'; }}
-              />
-            </div>
-
-            <h4 style={{ color: '#fff', fontSize: '1rem', margin: '0 0 2px 0', fontWeight: 'bold' }}>Aqilla Sofia Y. L.</h4>
-
-            <p
-              onClick={copyIdNumber}
-              title="Klik untuk salin ID"
-              style={{ color: 'var(--accent-secondary, #60a5fa)', fontSize: '0.72rem', fontWeight: '600', margin: '0 0 8px 0', cursor: 'pointer' }}
-            >
-              {copiedToast ? '✓ Copied!' : 'ID: 2026-INFORMATIKA'}
-            </p>
-
-            <div style={{ background: 'rgba(59, 130, 246, 0.2)', padding: '4px 12px', borderRadius: '6px', fontSize: '0.68rem', color: '#cbd5e1', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
-              UI/UX & FRONTEND DEV
-            </div>
-
-            <div style={{ marginTop: 'auto', width: '85%', height: '10px', background: 'repeating-linear-gradient(90deg, #94a3b8, #94a3b8 2px, transparent 2px, transparent 4px)', opacity: 0.5 }} />
           </div>
 
-          {/* SISI BELAKANG CARD */}
+          {/* =====================================
+              BACK FACE (Glass Casing + WhatsApp QR)
+              ===================================== */}
           <div style={{
+            position: 'absolute',
+            inset: 0,
             backfaceVisibility: 'hidden',
             transform: 'rotateY(180deg)',
-            width: '100%',
-            height: 'calc(100% - 25px)',
-            backgroundColor: '#13141f',
-            borderRadius: '14px',
-            border: '1px solid rgba(59, 130, 246, 0.5)',
-            padding: '18px 14px',
-            display: isFlipped ? 'flex' : 'none',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            textAlign: 'center',
-            boxSizing: 'border-box'
+            backgroundColor: 'rgba(255, 255, 255, 0.04)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+            borderRadius: '16px',
+            border: '1px solid rgba(255, 255, 255, 0.25)',
+            borderTop: '1px solid rgba(255, 255, 255, 0.5)',
+            borderRight: '1px solid rgba(255, 255, 255, 0.4)', // Flipped highlight
+            boxShadow: isDragging
+              ? '0 30px 60px rgba(0,0,0,0.6), 0 0 40px var(--accent-glow, rgba(59, 130, 246, 0.3))'
+              : '0 25px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255,255,255,0.05)',
+            transition: 'box-shadow 0.3s ease',
+            padding: '10px',
+            paddingTop: '28px',
           }}>
-            <div style={{ fontSize: '2rem', marginBottom: '8px' }}>🎓</div>
-            <h4 style={{ color: '#fff', fontSize: '1rem', marginBottom: '6px' }}>Teknik & Informatika</h4>
-            <p style={{ color: '#94a3b8', fontSize: '0.76rem', lineHeight: '1.4', marginBottom: '14px' }}>
-              "Membangun antarmuka web yang estetis, fungsional, dan memberikan solusi visual terbaik."
-            </p>
+            {/* LUBANG LANYARD (Slot Punch Hole) - BACK */}
+            <div style={{
+              position: 'absolute',
+              top: '10px',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: '45px',
+              height: '8px',
+              backgroundColor: 'rgba(0, 0, 0, 0.6)',
+              borderRadius: '10px',
+              boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.8), 0 1px 1px rgba(255,255,255,0.2)',
+              zIndex: 11
+            }} />
 
-            <div style={{ width: '76px', height: '76px', background: '#fff', padding: '6px', borderRadius: '8px', marginBottom: '10px' }}>
-              <img
-                src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/6285813462446"
-                alt="QR WhatsApp"
-                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-              />
+            {/* SISI BELAKANG CARD (Scan WhatsApp) */}
+            <div style={{
+              position: 'absolute',
+              top: '34px',
+              bottom: '10px',
+              left: '10px',
+              right: '10px',
+              background: 'linear-gradient(180deg, #151623 0%, #0f1016 100%)',
+              borderRadius: '10px',
+              padding: '16px 14px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              textAlign: 'center',
+              boxSizing: 'border-box',
+              boxShadow: '0 4px 10px rgba(0,0,0,0.5)',
+            }}>
+              <div style={{ fontSize: '2.2rem', marginBottom: '8px', textShadow: '0 0 10px rgba(255,255,255,0.2)' }}>🎓</div>
+              <h4 style={{ color: '#fff', fontSize: '1.05rem', marginBottom: '6px', fontWeight: '800' }}>Fakultas Ilmu Komputer</h4>
+              <p style={{ color: '#94a3b8', fontSize: '0.8rem', lineHeight: '1.5', marginBottom: '16px', fontStyle: 'italic' }}>
+                "Membangun antarmuka web yang estetis, fungsional, dan memberikan solusi visual terbaik."
+              </p>
+
+              {/* QR Code (Barcode Kotak) Area for WhatsApp */}
+              <div style={{ background: '#ffffff', padding: '12px', borderRadius: '12px', boxShadow: '0 4px 15px rgba(255,255,255,0.1)', marginBottom: '10px' }}>
+                <img
+                  src="/whatsapp-qr.png"
+                  alt="Barcode Kotak WhatsApp"
+                  style={{ width: '110px', height: '110px', display: 'block', objectFit: 'contain' }}
+                  onError={(e) => { 
+                    // Fallback ke API jika foto barcode belum ada di folder public
+                    e.target.src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://wa.me/6285813462446'; 
+                  }}
+                />
+              </div>
+              
+              <p style={{ color: '#22c55e', fontSize: '0.8rem', fontWeight: '800', margin: '0', letterSpacing: '1px' }}>SCAN TO WHATSAPP</p>
             </div>
-            <p style={{ color: 'var(--accent-secondary, #60a5fa)', fontSize: '0.68rem', fontWeight: 'bold', margin: 0 }}>SCAN FOR CONTACT</p>
           </div>
-
         </div>
         {/* END ID CARD */}
 
