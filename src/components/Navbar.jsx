@@ -72,8 +72,8 @@ export default function Navbar() {
 
           {/* TOMBOL UNDUH CV (PDF) */}
           <a 
-            href="/CV-Aqilla-Sofia.pdf" 
-            download="CV-Aqilla-Sofia.pdf"
+            href="/AqilaSofiayl-CV.pdf" 
+            download="AqilaSofiayl-CV.pdf"
             style={{ 
               color: '#ec4899', 
               textDecoration: 'none', 

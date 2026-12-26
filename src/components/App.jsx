@@ -1,15 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
 import Contact from './components/Contact';
 import InteractiveBackground from './components/InteractiveBackground';
-import CommandPalette from './components/CommandPalette';
 import './App.css';
 
 function App() {
-  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
-
   return (
     <div style={{ 
       position: 'relative',
@@ -21,7 +18,7 @@ function App() {
       <InteractiveBackground />
 
       {/* 2. Navigation Bar */}
-      <Navbar onOpenPalette={setIsPaletteOpen} />
+      <Navbar />
 
       {/* 3. Hero Section (3D Holographic Lanyard & Real Synth Audio Vibe) */}
       <main style={{ position: 'relative', zIndex: 1 }}>
@@ -36,8 +33,6 @@ function App() {
         </div>
       </main>
 
-      {/* 6. Quick Command Palette (Ctrl + K) & Theme Color Selector */}
-      <CommandPalette isOpen={isPaletteOpen} onClose={setIsPaletteOpen} />
     </div>
   );
 }

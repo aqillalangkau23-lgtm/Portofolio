@@ -592,7 +592,7 @@ export default function AboutSection() {
           textAlign: 'left'
         }}>
           <p style={{ color: '#ffffff', fontSize: '1.12rem', lineHeight: '1.75', marginBottom: '18px', fontWeight: '600' }}>
-            Saya adalah mahasiswi S1 Teknik Informatika di Universitas Esa Unggul yang berfokus pada{' '}
+            Halo! Saya mahasiswi Teknik Informatika di Universitas Esa Unggul yang suka banget memadukan logika dan kreativitas. Sehari-hari, saya fokus mengeksplorasi pembuatan website sekaligus merancang UI/UX{' '}
             <span style={{
               background: 'linear-gradient(135deg, var(--accent-secondary, #60a5fa) 0%, #c084fc 100%)',
               WebkitBackgroundClip: 'text',
@@ -682,9 +682,6 @@ export default function AboutSection() {
           <h3 style={{ fontSize: '1.5rem', color: '#ffffff', fontWeight: '800', marginBottom: '6px' }}>
             Portofolio Karya
           </h3>
-          <p style={{ color: '#64748b', fontSize: '0.85rem' }}>
-            Klik kategori untuk membuka galeri interaktif — efek 3D tilt + penjelasan live typing ✨
-          </p>
         </div>
 
         {/* 3 KOTAK PINTU MASUK KARYA */}
