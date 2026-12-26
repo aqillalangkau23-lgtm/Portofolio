@@ -1,5 +1,31 @@
 import React, { useState, useEffect, useRef } from 'react';
 
+const pianoMelody = [
+  261.63, 392.00, 329.63, 523.25, 392.00, 329.63, 293.66, 440.00,
+  349.23, 523.25, 440.00, 349.23, 329.63, 493.88, 392.00, 523.25
+];
+
+function playPianoNote(context, frequency) {
+  const startTime = context.currentTime;
+  const noteGain = context.createGain();
+  noteGain.gain.setValueAtTime(0.0001, startTime);
+  noteGain.gain.exponentialRampToValueAtTime(0.13, startTime + 0.018);
+  noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.25);
+  noteGain.connect(context.destination);
+
+  [[1, 1], [2, 0.32], [3, 0.12]].forEach(([harmonic, volume]) => {
+    const oscillator = context.createOscillator();
+    const partialGain = context.createGain();
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(frequency * harmonic, startTime);
+    partialGain.gain.setValueAtTime(volume, startTime);
+    oscillator.connect(partialGain);
+    partialGain.connect(noteGain);
+    oscillator.start(startTime);
+    oscillator.stop(startTime + 1.3);
+  });
+}
+
 export default function Hero() {
   const roles = ["Frontend Developer", "UI/UX Designer", "Creative Media Head"];
   const [currentRole, setCurrentRole] = useState(0);
@@ -17,11 +43,12 @@ export default function Hero() {
   const lastPos = useRef({ x: 0, y: 0 });
   const animFrameRef = useRef(null);
 
-  // State Real Web Audio Synth Player
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const audioCtxRef = useRef(null);
-  const osc1Ref = useRef(null);
-  const osc2Ref = useRef(null);
+  const audioTimerRef = useRef(null);
+  const noteIndexRef = useRef(0);
+  const audioPlayingRef = useRef(false);
+  const audioRequestRef = useRef(0);
 
   // Role Switcher Loop
   useEffect(() => {
@@ -52,55 +79,66 @@ export default function Hero() {
     }
   };
 
-  // Real Web Audio Lo-Fi Generator
   const toggleAudio = () => {
-    if (isPlaying) {
+    if (audioPlayingRef.current) {
+      audioPlayingRef.current = false;
+      audioRequestRef.current += 1;
+      if (audioTimerRef.current !== null) {
+        window.clearInterval(audioTimerRef.current);
+        audioTimerRef.current = null;
+      }
       if (audioCtxRef.current) {
         audioCtxRef.current.suspend();
       }
       setIsPlaying(false);
     } else {
+      audioPlayingRef.current = true;
+      const requestId = ++audioRequestRef.current;
       try {
         if (!audioCtxRef.current) {
           const AudioContext = window.AudioContext || window.webkitAudioContext;
-          const ctx = new AudioContext();
-          audioCtxRef.current = ctx;
-
-          const osc1 = ctx.createOscillator();
-          const osc2 = ctx.createOscillator();
-          const gainNode = ctx.createGain();
-          const filterNode = ctx.createBiquadFilter();
-
-          osc1.type = 'sine';
-          osc1.frequency.setValueAtTime(220, ctx.currentTime);
-
-          osc2.type = 'triangle';
-          osc2.frequency.setValueAtTime(329.63, ctx.currentTime);
-
-          filterNode.type = 'lowpass';
-          filterNode.frequency.setValueAtTime(450, ctx.currentTime);
-
-          gainNode.gain.setValueAtTime(0.08, ctx.currentTime);
-
-          osc1.connect(filterNode);
-          osc2.connect(filterNode);
-          filterNode.connect(gainNode);
-          gainNode.connect(ctx.destination);
-
-          osc1.start();
-          osc2.start();
-
-          osc1Ref.current = osc1;
-          osc2Ref.current = osc2;
-        } else {
-          audioCtxRef.current.resume();
+          audioCtxRef.current = new AudioContext();
         }
-        setIsPlaying(true);
+
+        const context = audioCtxRef.current;
+        context.resume().then(() => {
+          if (!audioPlayingRef.current || requestId !== audioRequestRef.current) return;
+
+          const playNextNote = () => {
+            playPianoNote(context, pianoMelody[noteIndexRef.current]);
+            noteIndexRef.current = (noteIndexRef.current + 1) % pianoMelody.length;
+          };
+
+          playNextNote();
+          audioTimerRef.current = window.setInterval(playNextNote, 520);
+          setIsPlaying(true);
+        }).catch((err) => {
+          if (requestId === audioRequestRef.current) {
+            audioPlayingRef.current = false;
+            setIsPlaying(false);
+            console.error('Piano audio error:', err);
+          }
+        });
       } catch (err) {
-        console.error("Audio error:", err);
+        audioPlayingRef.current = false;
+        setIsPlaying(false);
+        console.error('Piano audio error:', err);
       }
     }
   };
+
+  useEffect(() => {
+    return () => {
+      audioPlayingRef.current = false;
+      audioRequestRef.current += 1;
+      if (audioTimerRef.current !== null) {
+        window.clearInterval(audioTimerRef.current);
+      }
+      if (audioCtxRef.current) {
+        audioCtxRef.current.close();
+      }
+    };
+  }, []);
 
   // ----------------------------------------------------
   // REALISTIC PENDULUM SPRING PHYSICS ANIMATION LOOP
@@ -426,10 +464,10 @@ export default function Hero() {
 
           <div style={{ flex: 1, overflow: 'hidden' }}>
             <p style={{ margin: 0, fontSize: '0.82rem', fontWeight: 'bold', color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              Coding & Designing Vibe 🎧
+              Original Piano Melody 🎹
             </p>
             <p style={{ margin: 0, fontSize: '0.73rem', color: '#94a3b8' }}>
-              {isPlaying ? 'Currently playing: Focus Mode' : 'Paused'}
+              {isPlaying ? 'Piano melody playing' : 'Press play for piano'}
             </p>
           </div>
 
